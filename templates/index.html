@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text to Speech</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        textarea {
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+        }
+        select, button {
+            padding: 8px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .audio-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f0f0f0;
+        }
+        a {
+            display: inline-block;
+            margin-top: 10px;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Text to Speech</h1>
+
+    <form method="POST">
+        <label>Enter text:</label><br>
+        <textarea name="text" rows="5" placeholder="Type something...">{{ text }}</textarea><br>
+
+        <label>Language:</label><br>
+        <select name="lang">
+            <option value="en" {% if lang == "en" %}selected{% endif %}>English</option>
+            <option value="es" {% if lang == "es" %}selected{% endif %}>Spanish</option>
+            <option value="fr" {% if lang == "fr" %}selected{% endif %}>French</option>
+            <option value="de" {% if lang == "de" %}selected{% endif %}>German</option>
+            <option value="it" {% if lang == "it" %}selected{% endif %}>Italian</option>
+            <option value="pt" {% if lang == "pt" %}selected{% endif %}>Portuguese</option>
+            <option value="ja" {% if lang == "ja" %}selected{% endif %}>Japanese</option>
+            <option value="ko" {% if lang == "ko" %}selected{% endif %}>Korean</option>
+            <option value="zh-CN" {% if lang == "zh-CN" %}selected{% endif %}>Chinese</option>
+            <option value="hi" {% if lang == "hi" %}selected{% endif %}>Hindi</option>
+            <option value="vi" {% if lang == "vi" %}selected{% endif %}>Vietnamese</option>
+        </select><br>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {% if audio_file %}
+    <div class="audio-box">
+        <p>Your audio:</p>
+        <audio controls>
+            <source src="{{ url_for('static', filename=audio_file) }}" type="audio/mpeg">
+        </audio><br>
+        <a href="{{ url_for('download') }}">Download MP3</a>
+    </div>
+    {% endif %}
+</body>
+</html>
